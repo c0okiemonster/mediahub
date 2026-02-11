@@ -18,6 +18,24 @@ A unified dashboard to manage your home media server stack: Sonarr, Radarr, Over
 - **Mobile Responsive** - Bottom nav, slide-out sidebar, card layouts on mobile
 - **Service Health** - Live status indicators for all 6 services
 
+## Screenshots
+
+### Desktop
+
+| | |
+|---|---|
+| ![Dashboard](screenshots/dashbord_web.png) | ![Torrents](screenshots/torrents_web.png) |
+| ![TV Series](screenshots/tv_web.png) | ![Movies](screenshots/movie_web.png) |
+| ![Search](screenshots/search.png) | ![Requests](screenshots/requests.png) |
+| ![Subtitles](screenshots/subtitles.png) | |
+
+### Mobile
+
+| | | |
+|---|---|---|
+| ![Dashboard](screenshots/dashboard_mobile.png) | ![Torrents](screenshots/torrents_mobile.png) | ![TV Series](screenshots/tv_mobile.png) |
+| ![Movies](screenshots/movie_mobile.png) | | |
+
 ## Quick Start
 
 ### 1. Install dependencies
