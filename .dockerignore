@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.github
+.claude
+screenshots
+data
+*.log
+.DS_Store
+.env
+README.md
+CONTRIBUTING.md
+LICENSE

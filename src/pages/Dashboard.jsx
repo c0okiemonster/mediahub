@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   Download,
   Upload,
@@ -9,7 +9,9 @@ import {
   AlertTriangle,
   TrendingUp,
   Play,
-  Monitor
+  Monitor,
+  Sparkles,
+  Star
 } from 'lucide-react';
 import { useStore } from '../services/store';
 import { formatDistanceToNow } from 'date-fns';
@@ -178,6 +180,41 @@ function PlexSessionItem({ session }) {
   );
 }
 
+function DiscoverItem({ item, type }) {
+  const title = item.title || item.name || 'Unknown';
+  const date = item.releaseDate || item.firstAirDate;
+  const year = date ? new Date(date).getFullYear() : '';
+  const rating = item.voteAverage ? item.voteAverage.toFixed(1) : null;
+  const posterUrl = item.posterPath
+    ? `https://image.tmdb.org/t/p/w92${item.posterPath}`
+    : null;
+
+  return (
+    <div className="flex items-center gap-3 p-3 rounded-lg bg-dark-700/50 hover:bg-dark-700 transition-colors">
+      {posterUrl ? (
+        <img src={posterUrl} alt={title} className="w-10 h-14 rounded object-cover shrink-0" />
+      ) : (
+        <div className={clsx(
+          'w-10 h-14 rounded flex items-center justify-center shrink-0',
+          type === 'tv' ? 'bg-blue-500/20' : 'bg-amber-500/20'
+        )}>
+          {type === 'tv' ? <Tv className="w-4 h-4 text-blue-400" /> : <Film className="w-4 h-4 text-amber-400" />}
+        </div>
+      )}
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-medium text-white truncate">{title}</p>
+        <p className="text-xs text-gray-500">{year}</p>
+      </div>
+      {rating && (
+        <div className="flex items-center gap-1 shrink-0">
+          <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
+          <span className="text-xs text-gray-400">{rating}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function formatBytes(bytes) {
   if (bytes === 0) return '0 B';
   const k = 1024;
@@ -187,8 +224,13 @@ function formatBytes(bytes) {
 }
 
 function Dashboard() {
-  const { dashboard, loading, plexSessions } = useStore();
+  const { dashboard, loading, plexSessions, discoverMovies, discoverTv, fetchDiscoverMovies, fetchDiscoverTv } = useStore();
   const { queues, calendar, torrents, requests } = dashboard;
+
+  useEffect(() => {
+    fetchDiscoverMovies();
+    fetchDiscoverTv();
+  }, []);
 
   const activeTorrents = torrents.filter(t =>
     t.state === 'downloading' || t.state === 'uploading'
@@ -334,6 +376,44 @@ function Dashboard() {
               ))
             ) : (
               <p className="text-gray-500 text-sm text-center py-8">No upcoming movies</p>
+            )}
+          </div>
+        </div>
+
+        {/* Discover Movies */}
+        <div className="card">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-purple-400" />
+              Discover Movies
+            </h2>
+          </div>
+          <div className="space-y-2 max-h-80 overflow-y-auto">
+            {discoverMovies.length > 0 ? (
+              discoverMovies.slice(0, 8).map(item => (
+                <DiscoverItem key={item.id} item={item} type="movie" />
+              ))
+            ) : (
+              <p className="text-gray-500 text-sm text-center py-8">No movies to discover</p>
+            )}
+          </div>
+        </div>
+
+        {/* Discover TV */}
+        <div className="card">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-purple-400" />
+              Discover TV
+            </h2>
+          </div>
+          <div className="space-y-2 max-h-80 overflow-y-auto">
+            {discoverTv.length > 0 ? (
+              discoverTv.slice(0, 8).map(item => (
+                <DiscoverItem key={item.id} item={item} type="tv" />
+              ))
+            ) : (
+              <p className="text-gray-500 text-sm text-center py-8">No TV shows to discover</p>
             )}
           </div>
         </div>

@@ -139,6 +139,10 @@ mediahub:
     - 3000:3001
 ```
 
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on forking, branching, and submitting pull requests.
+
 ## License
 
 [MIT](LICENSE)

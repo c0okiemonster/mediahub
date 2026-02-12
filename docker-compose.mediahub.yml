@@ -1,27 +1,14 @@
 # Add this to your existing /opt/docker/docker-compose.yml
 # Or run separately with: docker-compose -f docker-compose.mediahub.yml up -d
 
-version: "3"
 services:
   mediahub:
     build: .
     container_name: mediahub
     restart: unless-stopped
-    environment:
-      - SONARR_URL=http://sonarr:8989
-      - RADARR_URL=http://radarr:7878
-      - OVERSEERR_URL=http://overseerr:5055
-      - QBITTORRENT_URL=http://qbittorrent:8080
-      - BAZARR_URL=http://bazarr:6767
-      - PLEX_URL=http://host.docker.internal:32400
-      - SONARR_API_KEY=${SONARR_API_KEY}
-      - RADARR_API_KEY=${RADARR_API_KEY}
-      - OVERSEERR_API_KEY=${OVERSEERR_API_KEY}
-      - BAZARR_API_KEY=${BAZARR_API_KEY}
-      - PLEX_TOKEN=${PLEX_TOKEN}
-      - QBITTORRENT_USERNAME=${QBITTORRENT_USERNAME:-admin}
-      - QBITTORRENT_PASSWORD=${QBITTORRENT_PASSWORD}
-      - PORT=3001
+    env_file: .env
+    volumes:
+      - ./data:/app/data
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:

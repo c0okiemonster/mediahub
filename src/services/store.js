@@ -184,6 +184,10 @@ export const useStore = create((set, get) => ({
   // Toast notifications
   notifications: [],
 
+  // Discover (Overseerr)
+  discoverMovies: [],
+  discoverTv: [],
+
   // Plex
   plexSessions: [],
   plexLibraries: [],
@@ -429,6 +433,25 @@ export const useStore = create((set, get) => ({
       set({ activityEvents: events });
     } catch (error) {
       console.error('Activity fetch failed:', error);
+    }
+  },
+
+  // Discover (Overseerr)
+  fetchDiscoverMovies: async () => {
+    try {
+      const data = await overseerr.discoverMovies({ page: 1 });
+      set({ discoverMovies: data?.results || [] });
+    } catch (error) {
+      console.error('Discover movies fetch failed:', error);
+    }
+  },
+
+  fetchDiscoverTv: async () => {
+    try {
+      const data = await overseerr.discoverTv({ page: 1 });
+      set({ discoverTv: data?.results || [] });
+    } catch (error) {
+      console.error('Discover TV fetch failed:', error);
     }
   },
 
